@@ -1,0 +1,5 @@
+# Link the C runtime statically on Windows, so the released exe runs without the
+# Visual C++ Redistributable (VCRUNTIME140.dll). LuaJIT's msvcbuild already uses
+# the static runtime; this also ends the LNK4098 LIBCMT conflict warning.
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]

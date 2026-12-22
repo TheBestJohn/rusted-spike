@@ -1,0 +1,27 @@
+[package]
+name = "pob-native"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "Rusted Spike: desktop frontend for running Path of Building"
+
+[[bin]]
+name = "rusted-spike"
+path = "src/main.rs"
+
+[dependencies]
+pob-core = { path = "../pob-core" }
+pob-render = { path = "../pob-render" }
+glow.workspace = true
+log.workspace = true
+winit = "0.30"
+glutin = "0.32"
+glutin-winit = "0.5"
+raw-window-handle = "0.6"
+dirs = "7"
+arboard = { version = "3", default-features = false, features = ["wayland-data-control"] }
+env_logger = "0.11"
+image = { workspace = true }
+
+[build-dependencies]
+winresource = "0.1"

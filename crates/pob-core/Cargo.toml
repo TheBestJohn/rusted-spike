@@ -1,0 +1,18 @@
+[package]
+name = "pob-core"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "SimpleGraphic-compatible Lua host for Path of Building"
+
+[dependencies]
+mlua.workspace = true
+image.workspace = true
+flate2.workspace = true
+ruzstd = "0.9"
+texture2ddecoder = "0.1"
+log.workspace = true
+ureq = "3"
+
+[target.'cfg(unix)'.dependencies]
+libc = "0.2"

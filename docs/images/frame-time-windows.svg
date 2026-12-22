@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 366" width="720" height="366" role="img" aria-label="Median frame time on the passive tree">
+<style>
+@media (prefers-color-scheme:dark){.bg{fill:#191919}text{fill:#efefef}.n,.v,.a{fill:#9c9c9c}.g{stroke:#333333}.ax{stroke:#9c9c9c}.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.t{font-size:17px;font-weight:600}.n{font-size:12.5px}.l{font-size:13px}.v{font-size:12px}.a{font-size:11px}
+</style>
+<rect width="720" height="366" class="bg" fill="#ffffff"/>
+<text class="t" fill="#191919" x="16" y="28">Median frame time on the passive tree</text>
+<text class="n" fill="#666666" x="16" y="48">Windows 10, i5-4690 + GTX 970. Mean of 2 runs, 120 frames each. Lower is better.</text>
+<rect x="16" y="62" width="12" height="12" rx="2" class="s1" fill="#257de0"/>
+<text class="l" fill="#191919" x="34" y="73">Stock PoB (SimpleGraphic)</text>
+<rect x="252.0" y="62" width="12" height="12" rx="2" class="s2" fill="#f47230"/>
+<text class="l" fill="#191919" x="270.0" y="73">Rusted Spike</text>
+<line x1="190.0" x2="190.0" y1="86" y2="336" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="190.0" y="352" text-anchor="middle">0 ms</text>
+<line x1="277.6" x2="277.6" y1="86" y2="336" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="277.6" y="352" text-anchor="middle">2 ms</text>
+<line x1="365.2" x2="365.2" y1="86" y2="336" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="365.2" y="352" text-anchor="middle">4 ms</text>
+<line x1="452.9" x2="452.9" y1="86" y2="336" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="452.9" y="352" text-anchor="middle">6 ms</text>
+<line x1="540.5" x2="540.5" y1="86" y2="336" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="540.5" y="352" text-anchor="middle">8 ms</text>
+<line x1="628.1" x2="628.1" y1="86" y2="336" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="628.1" y="352" text-anchor="middle">10 ms</text>
+<text class="l" fill="#191919" x="178" y="111.5" text-anchor="end">Dual Savior</text>
+<path d="M190,92 h434.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-434.1 z" class="s1" fill="#257de0"><title>Dual Savior, Stock PoB (SimpleGraphic): 10 ms</title></path>
+<text class="v" fill="#666666" x="634.1" y="103">10 ms</text>
+<path d="M190,108 h390.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-390.3 z" class="s2" fill="#f47230"><title>Dual Savior, Rusted Spike: 9 ms</title></path>
+<text class="v" fill="#666666" x="590.3" y="119">9 ms</text>
+<text class="l" fill="#191919" x="178" y="159.5" text-anchor="end">Cospris CoC</text>
+<path d="M190,140 h434.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-434.1 z" class="s1" fill="#257de0"><title>Cospris CoC, Stock PoB (SimpleGraphic): 10 ms</title></path>
+<text class="v" fill="#666666" x="634.1" y="151">10 ms</text>
+<path d="M190,156 h434.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-434.1 z" class="s2" fill="#f47230"><title>Cospris CoC, Rusted Spike: 10 ms</title></path>
+<text class="v" fill="#666666" x="634.1" y="167">10 ms</text>
+<text class="l" fill="#191919" x="178" y="207.5" text-anchor="end">Generals Zerker</text>
+<path d="M190,188 h456.0 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-456.0 z" class="s1" fill="#257de0"><title>Generals Zerker, Stock PoB (SimpleGraphic): 10.5 ms</title></path>
+<text class="v" fill="#666666" x="656.0" y="199">10.5 ms</text>
+<path d="M190,204 h412.2 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-412.2 z" class="s2" fill="#f47230"><title>Generals Zerker, Rusted Spike: 9.5 ms</title></path>
+<text class="v" fill="#666666" x="612.2" y="215">9.5 ms</text>
+<text class="l" fill="#191919" x="178" y="255.5" text-anchor="end">Mirage Toxic Rain</text>
+<path d="M190,236 h434.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-434.1 z" class="s1" fill="#257de0"><title>Mirage Toxic Rain, Stock PoB (SimpleGraphic): 10 ms</title></path>
+<text class="v" fill="#666666" x="634.1" y="247">10 ms</text>
+<path d="M190,252 h412.2 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-412.2 z" class="s2" fill="#f47230"><title>Mirage Toxic Rain, Rusted Spike: 9.5 ms</title></path>
+<text class="v" fill="#666666" x="612.2" y="263">9.5 ms</text>
+<text class="l" fill="#191919" x="178" y="303.5" text-anchor="end">OccVortex</text>
+<path d="M190,284 h434.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-434.1 z" class="s1" fill="#257de0"><title>OccVortex, Stock PoB (SimpleGraphic): 10 ms</title></path>
+<text class="v" fill="#666666" x="634.1" y="295">10 ms</text>
+<path d="M190,300 h434.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-434.1 z" class="s2" fill="#f47230"><title>OccVortex, Rusted Spike: 10 ms</title></path>
+<text class="v" fill="#666666" x="634.1" y="311">10 ms</text>
+<line x1="190" x2="190" y1="86" y2="336" class="ax" stroke="#666666" stroke-width="1"/>
+</svg>

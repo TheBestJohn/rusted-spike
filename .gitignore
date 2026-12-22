@@ -1,0 +1,7 @@
+/target
+# Upstream Path of Building, checked out (or linked) here for development.
+/PathOfBuilding
+# Generated: cargo about output and CI's extracted icon.
+/THIRD-PARTY-LICENSES.html
+/pob.ico
+__pycache__/

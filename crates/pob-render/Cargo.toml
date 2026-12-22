@@ -1,0 +1,11 @@
+[package]
+name = "pob-render"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+description = "OpenGL (3.3 / ES 3.0) renderer for pob-core draw lists"
+
+[dependencies]
+pob-core = { path = "../pob-core" }
+glow.workspace = true
+log.workspace = true

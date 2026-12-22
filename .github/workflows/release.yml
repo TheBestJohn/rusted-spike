@@ -1,0 +1,218 @@
+# Release Rusted Spike for each Path of Building release, for both games.
+#
+# Path of Building for PoE 1 and for PoE 2 are separate upstream projects with
+# their own version numbers. Each gets its own releases here, told apart by a
+# tag prefix: poe1-v2.69.1, poe2-v0.27.0. The runtime is the same for both, so
+# each OS builds it once and packages it with every PoB release that needs one
+# (ci/package.py, which also writes the release marker the update check reads).
+#
+# Run it by hand (Actions > Release > Run workflow) to release what is missing
+# for one game or both, to release a given upstream tag, or to re-release after a
+# runtime-only fix under a new tag such as poe1-v2.69.1-2.
+name: Release
+
+# The hourly schedule (cron "17 * * * *") is off until the updater is ready;
+# run it by hand with workflow_dispatch.
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: "Which game to release"
+        type: choice
+        options: [both, poe1, poe2]
+        default: both
+      pob_tag:
+        description: "Path of Building tag to build (one game only; empty: upstream's latest release)"
+        required: false
+      release_tag:
+        description: "Tag for this release (one game only; empty: <game>-<Path of Building tag>)"
+        required: false
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      builds: ${{ steps.plan.outputs.builds }}
+      any: ${{ steps.plan.outputs.any }}
+    steps:
+      - id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAME: ${{ inputs.game || 'both' }}
+          POB_TAG: ${{ inputs.pob_tag }}
+          RELEASE_TAG: ${{ inputs.release_tag }}
+        run: |
+          set -euo pipefail
+          declare -A upstream=(
+            [poe1]=PathOfBuildingCommunity/PathOfBuilding
+            [poe2]=PathOfBuildingCommunity/PathOfBuilding-PoE2
+          )
+          if [ "$GAME" = both ]; then
+            games="poe1 poe2"
+            if [ -n "$POB_TAG$RELEASE_TAG" ]; then
+              echo "::error::pob_tag and release_tag need a single game"
+              exit 1
+            fi
+          else
+            games="$GAME"
+          fi
+          builds='[]'
+          for game in $games; do
+            repo="${upstream[$game]}"
+            pob_tag="${POB_TAG:-$(gh api "repos/$repo/releases/latest" --jq .tag_name)}"
+            tag="${RELEASE_TAG:-$game-$pob_tag}"
+            case "$tag" in
+              "$game"-*) ;;
+              *) echo "::error::release tag $tag must start with $game-"; exit 1 ;;
+            esac
+            if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+              echo "Release $tag already exists."
+              continue
+            fi
+            echo "Building $tag from $repo $pob_tag."
+            builds=$(jq -c --arg game "$game" --arg upstream "$repo" --arg pob_tag "$pob_tag" --arg tag "$tag" \
+              '. + [{game: $game, upstream: $upstream, pob_tag: $pob_tag, tag: $tag}]' <<< "$builds")
+          done
+          echo "builds=$builds" >> "$GITHUB_OUTPUT"
+          if [ "$builds" = '[]' ]; then
+            echo "any=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "any=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  build:
+    needs: check
+    if: needs.check.outputs.any == 'true'
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          # The oldest supported Ubuntu runner, so the binary needs an older glibc.
+          - os: ubuntu-22.04
+            platform: linux
+            target: x86_64-unknown-linux-gnu
+            exe: rusted-spike
+            name: linux-x86_64
+            format: gztar
+          - os: windows-latest
+            platform: win32
+            target: x86_64-pc-windows-msvc
+            exe: rusted-spike.exe
+            name: windows-x86_64
+            format: zip
+    runs-on: ${{ matrix.os }}
+    env:
+      BUILDS: ${{ needs.check.outputs.builds }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check out Path of Building
+        shell: bash
+        run: |
+          set -euo pipefail
+          # (tr -d '\r': jq on Windows may end lines with CRLF.)
+          jq -r '.[] | "\(.game) \(.upstream) \(.pob_tag)"' <<< "$BUILDS" | tr -d '\r' | while read -r game repo pob_tag; do
+            git -c advice.detachedHead=false clone --quiet --depth 1 --branch "$pob_tag" \
+              "https://github.com/$repo.git" "upstream/$game"
+          done
+          # The text tests read PoB's fonts, which both games share. On Windows the
+          # path must be a Windows one, not Git Bash's /d/a/...
+          here="$PWD"
+          if command -v cygpath > /dev/null; then here=$(cygpath -m "$PWD"); fi
+          first="$(jq -r '.[0].game' <<< "$BUILDS" | tr -d '\r')"
+          echo "POB_TEST_ROOT=$here/upstream/$first" >> "$GITHUB_ENV"
+          # PoB's icon (the same for both games), embedded in the Windows
+          # executable by crates/pob-native/build.rs. Set for the whole job, so
+          # cargo test does not relink the executable without it.
+          py=$(command -v python3 || command -v python)
+          "$py" ci/peicon.py --pob "upstream/$first" pob.ico
+          echo "RUSTED_SPIKE_ICON=$here/pob.ico" >> "$GITHUB_ENV"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Build
+        run: cargo build --release --locked
+
+      - name: Test
+        run: cargo test --release --locked
+
+      - uses: taiki-e/install-action@v2
+        with:
+          tool: cargo-about
+
+      - name: Third-party licences
+        shell: bash
+        run: |
+          mkdir -p dist
+          cargo about generate --locked --fail --target ${{ matrix.target }} ci/about.hbs -o dist/THIRD-PARTY-LICENSES.html
+
+      - name: Package and smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          py=$(command -v python3 || command -v python)
+          jq -r '.[] | "\(.game) \(.pob_tag) \(.tag)"' <<< "$BUILDS" | tr -d '\r' | while read -r game pob_tag tag; do
+            package="RustedSpike-$tag-${{ matrix.name }}"
+            "$py" ci/package.py --pob "upstream/$game" --exe "target/release/${{ matrix.exe }}" \
+              --platform ${{ matrix.platform }} --game "$game" --tag "$tag" --pob-tag "$pob_tag" \
+              --repo "$GITHUB_REPOSITORY" --third-party dist/THIRD-PARTY-LICENSES.html --out "dist/$package"
+            (cd "dist/$package" && ./${{ matrix.exe }} --headless --frames 3)
+            "$py" -c "import shutil, sys; shutil.make_archive(sys.argv[1], sys.argv[2], 'dist', sys.argv[3])" \
+              "dist/$package" ${{ matrix.format }} "$package"
+          done
+          ls -l dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packages-${{ matrix.name }}
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+          compression-level: 0
+          if-no-files-found: error
+
+  release:
+    needs: [check, build]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.check.outputs.builds) }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GAME: ${{ matrix.game }}
+          UPSTREAM: ${{ matrix.upstream }}
+          TAG: ${{ matrix.tag }}
+          POB_TAG: ${{ matrix.pob_tag }}
+        run: |
+          set -euo pipefail
+          case "$GAME" in
+            poe1) title="Path of Building $POB_TAG" ;;
+            poe2) title="Path of Building (PoE2) $POB_TAG" ;;
+          esac
+          {
+            echo "[$title](https://github.com/$UPSTREAM/releases/tag/$POB_TAG) with the Rusted Spike runtime."
+            echo
+            echo "Download the archive for your system, unpack it and run \`rusted-spike\` (Linux) or \`rusted-spike.exe\` (Windows)."
+            echo
+            echo "## $title"
+            echo
+            gh release view "$POB_TAG" --repo "$UPSTREAM" --json body --jq .body
+          } > notes.md
+          gh release create "$TAG" dist/RustedSpike-"$TAG"-* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "Rusted Spike: $title" --notes-file notes.md --latest=false

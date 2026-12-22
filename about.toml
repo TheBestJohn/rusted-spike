@@ -1,0 +1,44 @@
+# cargo-about: the licences of everything compiled into the rusted-spike
+# executable, for THIRD-PARTY-LICENSES.html in each release (ci/about.hbs).
+#   cargo about generate --target x86_64-unknown-linux-gnu ci/about.hbs -o THIRD-PARTY-LICENSES.html
+
+accepted = [
+    "0BSD",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "BSL-1.0",
+    "CC0-1.0",
+    "CDLA-Permissive-2.0",
+    "ISC",
+    "MIT",
+    "MIT-0",
+    "MPL-2.0",
+    "Unicode-3.0",
+    "Unlicense",
+    "Zlib",
+]
+# Build dependencies stay in: luajit-src's build script compiles LuaJIT into the
+# executable (it reaches mlua-sys as a build dependency), and other -sys crates do
+# the same with C code. Listing a few pure build tools too is harmless.
+ignore-build-dependencies = false
+ignore-dev-dependencies = true
+# Report only what each release target links.
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc"]
+
+# luajit-src's own LICENSE covers its build script; LuaJIT itself, which is
+# compiled into the executable, carries its notice (with Lua's) in COPYRIGHT.
+# The checksum is that file's SHA-256; update it when luajit-src changes.
+[luajit-src.clarify]
+license = "MIT"
+
+[[luajit-src.clarify.files]]
+path = "luajit2/COPYRIGHT"
+license = "MIT"
+checksum = "6cda3076a8c09b31bb1f90da614ea89e7ee194589626eeac613e522849604e47"
+
+[[luajit-src.clarify.files]]
+path = "LICENSE"
+license = "MIT"
+checksum = "dd595dee72a08369f1967ea7274989facb24ae126d4e6f4c834714ef10a22b11"

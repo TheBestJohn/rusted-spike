@@ -1,0 +1,20 @@
+[workspace]
+resolver = "3"
+members = ["crates/pob-core", "crates/pob-render", "crates/pob-native"]
+
+[workspace.package]
+edition = "2024"
+version = "0.1.0"
+license = "MIT"
+
+[workspace.dependencies]
+mlua = { version = "0.12", features = ["luajit", "vendored"] }
+glow = "0.18"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "tga", "ico"] }
+flate2 = "1"
+log = "0.4"
+# Keep one opt-level for every crate: mixing opt-level 1 for workspace crates
+# with 3 for dependencies made mlua 0.12 + LuaJIT segfault when collecting
+# userdata (repro: crates/pob-core/tests/userdata_gc.rs).
+[profile.dev]
+opt-level = 1

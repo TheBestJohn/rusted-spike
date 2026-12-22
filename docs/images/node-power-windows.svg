@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" width="720" height="446" role="img" aria-label="Node power on Windows: stock PoB vs Rusted Spike">
+<style>
+@media (prefers-color-scheme:dark){.bg{fill:#191919}text{fill:#efefef}.n,.v,.a{fill:#9c9c9c}.g{stroke:#333333}.ax{stroke:#9c9c9c}.s1{fill:#338ced}.s2{fill:#e76624}.s3{fill:#00a888}}
+text{font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.t{font-size:17px;font-weight:600}.n{font-size:12.5px}.l{font-size:13px}.v{font-size:12px}.a{font-size:11px}
+</style>
+<rect width="720" height="446" class="bg" fill="#ffffff"/>
+<text class="t" fill="#191919" x="16" y="28">Node power on Windows: stock PoB vs Rusted Spike</text>
+<text class="n" fill="#666666" x="16" y="48">Windows 11, Ryzen 5 5600X (6 cores, 12 threads). Mean of 2 runs. Lower is better.</text>
+<rect x="16" y="62" width="12" height="12" rx="2" class="s1" fill="#257de0"/>
+<text class="l" fill="#191919" x="34" y="73">Stock PoB</text>
+<rect x="130.39999999999998" y="62" width="12" height="12" rx="2" class="s2" fill="#f47230"/>
+<text class="l" fill="#191919" x="148.39999999999998" y="73">Rusted Spike, one thread</text>
+<rect x="358.79999999999995" y="62" width="12" height="12" rx="2" class="s3" fill="#00b894"/>
+<text class="l" fill="#191919" x="376.79999999999995" y="73">Rusted Spike, 6 worker threads</text>
+<line x1="190.0" x2="190.0" y1="86" y2="416" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="190.0" y="432" text-anchor="middle">0 s</text>
+<line x1="375.9" x2="375.9" y1="86" y2="416" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="375.9" y="432" text-anchor="middle">5 s</text>
+<line x1="561.9" x2="561.9" y1="86" y2="416" class="g" stroke="#e6e6e6" stroke-width="1"/>
+<text class="a" fill="#666666" x="561.9" y="432" text-anchor="middle">10 s</text>
+<text class="l" fill="#191919" x="178" y="119.5" text-anchor="end">Dual Savior</text>
+<path d="M190,92 h170.0 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-170.0 z" class="s1" fill="#257de0"><title>Dual Savior, Stock PoB: 4.7 s</title></path>
+<text class="v" fill="#666666" x="370.0" y="103">4.7 s</text>
+<path d="M190,108 h164.5 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-164.5 z" class="s2" fill="#f47230"><title>Dual Savior, Rusted Spike, one thread: 4.5 s</title></path>
+<text class="v" fill="#666666" x="364.5" y="119">4.5 s</text>
+<path d="M190,124 h224.7 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-224.7 z" class="s3" fill="#00b894"><title>Dual Savior, Rusted Spike, 6 worker threads: 6.2 s</title></path>
+<text class="v" fill="#666666" x="424.7" y="135">6.2 s</text>
+<text class="l" fill="#191919" x="178" y="183.5" text-anchor="end">Cospris CoC</text>
+<path d="M190,156 h447.1 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-447.1 z" class="s1" fill="#257de0"><title>Cospris CoC, Stock PoB: 12.1 s</title></path>
+<text class="v" fill="#666666" x="647.1" y="167">12.1 s</text>
+<path d="M190,172 h456.0 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-456.0 z" class="s2" fill="#f47230"><title>Cospris CoC, Rusted Spike, one thread: 12.4 s</title></path>
+<text class="v" fill="#666666" x="656.0" y="183">12.4 s</text>
+<path d="M190,188 h198.3 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-198.3 z" class="s3" fill="#00b894"><title>Cospris CoC, Rusted Spike, 6 worker threads: 5.4 s</title></path>
+<text class="v" fill="#666666" x="398.3" y="199">5.4 s</text>
+<text class="l" fill="#191919" x="178" y="247.5" text-anchor="end">Generals Zerker</text>
+<path d="M190,220 h373.8 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-373.8 z" class="s1" fill="#257de0"><title>Generals Zerker, Stock PoB: 10.2 s</title></path>
+<text class="v" fill="#666666" x="573.8" y="231">10.2 s</text>
+<path d="M190,236 h399.5 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-399.5 z" class="s2" fill="#f47230"><title>Generals Zerker, Rusted Spike, one thread: 10.8 s</title></path>
+<text class="v" fill="#666666" x="599.5" y="247">10.8 s</text>
+<path d="M190,252 h197.6 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-197.6 z" class="s3" fill="#00b894"><title>Generals Zerker, Rusted Spike, 6 worker threads: 5.4 s</title></path>
+<text class="v" fill="#666666" x="397.6" y="263">5.4 s</text>
+<text class="l" fill="#191919" x="178" y="311.5" text-anchor="end">Mirage Toxic Rain</text>
+<path d="M190,284 h350.4 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-350.4 z" class="s1" fill="#257de0"><title>Mirage Toxic Rain, Stock PoB: 9.5 s</title></path>
+<text class="v" fill="#666666" x="550.4" y="295">9.5 s</text>
+<path d="M190,300 h360.4 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-360.4 z" class="s2" fill="#f47230"><title>Mirage Toxic Rain, Rusted Spike, one thread: 9.8 s</title></path>
+<text class="v" fill="#666666" x="560.4" y="311">9.8 s</text>
+<path d="M190,316 h280.5 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-280.5 z" class="s3" fill="#00b894"><title>Mirage Toxic Rain, Rusted Spike, 6 worker threads: 7.7 s</title></path>
+<text class="v" fill="#666666" x="480.5" y="327">7.7 s</text>
+<text class="l" fill="#191919" x="178" y="375.5" text-anchor="end">OccVortex</text>
+<path d="M190,348 h188.6 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-188.6 z" class="s1" fill="#257de0"><title>OccVortex, Stock PoB: 5.2 s</title></path>
+<text class="v" fill="#666666" x="388.6" y="359">5.2 s</text>
+<path d="M190,364 h196.4 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-196.4 z" class="s2" fill="#f47230"><title>OccVortex, Rusted Spike, one thread: 5.4 s</title></path>
+<text class="v" fill="#666666" x="396.4" y="375">5.4 s</text>
+<path d="M190,380 h132.8 a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h-132.8 z" class="s3" fill="#00b894"><title>OccVortex, Rusted Spike, 6 worker threads: 3.7 s</title></path>
+<text class="v" fill="#666666" x="332.8" y="391">3.7 s</text>
+<line x1="190" x2="190" y1="86" y2="416" class="ax" stroke="#666666" stroke-width="1"/>
+</svg>
